@@ -14,7 +14,7 @@ services:
     restart: always
 
   backend:
-    image: <svetik234>/kittygram_backend:latest
+    image: svetik234/kittygram_backend:latest
     env_file: .env
     volumes:
       - static:/app/static
@@ -24,7 +24,7 @@ services:
     restart: always
 
   frontend:
-    image: <svetik234>/kittygram_frontend:latest
+    image: svetik234/kittygram_frontend:latest
     volumes:
       - static:/app/result_build
     depends_on:
@@ -32,7 +32,7 @@ services:
     restart: always
 
   gateway:
-    image: <svetik234>/kittygram_gateway:latest
+    image: svetik234/kittygram_gateway:latest
     volumes:
       - static:/static
       - media:/media
