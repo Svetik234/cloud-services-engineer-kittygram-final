@@ -2,3 +2,6 @@ line-length = 88
 exclude = [
     "backend/cats/migrations",
 ]
+
+[lint]
+ignore = ["E501"]
