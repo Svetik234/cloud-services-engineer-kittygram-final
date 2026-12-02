@@ -1,0 +1,44 @@
+version: '3.8'
+
+volumes:
+  pg_data:
+  static:
+  media:
+
+services:
+  db:
+    image: postgres:13
+    env_file: .env
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: always
+
+  backend:
+    image: <svetik234>/kittygram_backend:latest
+    env_file: .env
+    volumes:
+      - static:/app/static
+      - media:/app/media
+    depends_on:
+      - db
+    restart: always
+
+  frontend:
+    image: <svetik234>/kittygram_frontend:latest
+    volumes:
+      - static:/app/result_build
+    depends_on:
+      - backend
+    restart: always
+
+  gateway:
+    image: <svetik234>/kittygram_gateway:latest
+    volumes:
+      - static:/static
+      - media:/media
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+      - frontend
+    restart: always

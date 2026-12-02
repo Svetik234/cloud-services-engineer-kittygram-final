@@ -1,0 +1,44 @@
+version: '3.8'
+
+volumes:
+  pg_data:
+  static:
+  media:
+
+services:
+  db:
+    image: postgres:13
+    env_file: .env
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: always
+
+  backend:
+    build: ./backend
+    env_file: .env
+    volumes:
+      - static:/app/static
+      - media:/app/media
+    depends_on:
+      - db
+    restart: always
+
+  frontend:
+    build: ./frontend
+    volumes:
+      - static:/app/result_build
+    depends_on:
+      - backend
+    restart: always
+
+  gateway:
+    build: ./nginx
+    volumes:
+      - static:/static
+      - media:/media
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+      - frontend
+    restart: always
